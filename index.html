@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Sermon archive for the Grow Network of the Alliance of Reformed Churches: titles, dates, preachers, scripture and links from public church sources.">
+<title>Grow Network Sermons (ARC)</title>
+<style>
+:root{--bg:#f8f6f2;--card:#fffefc;--ink:#2a2420;--muted:#6a6058;--line:#e6ddd2;--accent:#8a4a1f;--accent2:#b86a2e;
+--accent-soft:#f4e6da;--link:#7a3f18;--ok:#2f6b3a;--okbg:#e3f0e4;--warn:#8a5a00;--warnbg:#fbeecf;--no:#6b6259;--nobg:#ece7e0}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--link)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #d08a4a;outline-offset:2px}
+header.site{background:linear-gradient(135deg,#3a2a3f,#8a4a1f 60%,#b86a2e);color:#fff7ef;padding:28px 20px 24px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header.site .wrap{padding:0}
+.eyebrow{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;opacity:.85;margin:0 0 6px}
+h1{font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;font-weight:600;font-size:clamp(1.5rem,3.2vw,2.3rem);margin:0 0 10px;line-height:1.2}
+.stats{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:.95rem;opacity:.95}
+.stats b{font-weight:700}
+main{padding:22px 0 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 1px 2px rgba(60,40,20,.06)}
+.controls{padding:14px 16px;display:grid;grid-template-columns:minmax(220px,2fr) minmax(170px,1.2fr) minmax(110px,.6fr) auto auto;gap:12px;align-items:end}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.field label,.check{font-size:.8rem;color:var(--muted);font-weight:600}
+input[type=search],select{width:100%;font:inherit;padding:9px 11px;border:1px solid #d9cbbd;border-radius:8px;background:#fff;color:var(--ink)}
+.check{display:flex;align-items:center;gap:8px;padding:9px 0;color:var(--ink);font-size:.92rem;font-weight:500;cursor:pointer;white-space:nowrap}
+.check input{width:18px;height:18px;accent-color:var(--accent)}
+button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:#fff;padding:9px 14px}
+button.secondary{background:#fff;color:var(--accent)}
+button:disabled{opacity:.45;cursor:default}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin:16px 2px 8px;font-size:.92rem;color:var(--muted)}
+.tablewrap{overflow-x:auto;border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+thead th{background:var(--accent-soft);color:#4a2a14;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;position:sticky;top:0}
+tbody tr:hover{background:#eef6f8}
+td.date{white-space:nowrap;font-variant-numeric:tabular-nums}
+.approx{color:var(--accent);font-weight:700;cursor:help;margin-right:2px;border-bottom:1px dotted var(--accent)}
+td.church{white-space:nowrap}
+.tag{display:inline-block;margin-left:6px;font-size:.72rem;padding:1px 7px;border-radius:999px;background:var(--nobg);color:var(--no);vertical-align:middle}
+.tag.up{background:#e2ecf7;color:#274f7a}
+.alt{display:block;font-size:.8rem;color:var(--muted)}
+.det{margin-left:8px;font-size:.78rem;font-weight:600;white-space:nowrap}
+.pager{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin:16px 0 6px}
+.pager .pinfo{min-width:150px;text-align:center;color:var(--muted)}
+.empty{padding:30px;text-align:center;color:var(--muted)}
+section.dir{margin-top:34px}
+details.dirbox>summary{cursor:pointer;list-style:none;padding:16px 18px;font-family:Georgia,serif;font-size:1.25rem;color:#4a2a14}
+details.dirbox>summary::-webkit-details-marker{display:none}
+details.dirbox>summary::before{content:"\25B8";display:inline-block;margin-right:10px;transition:transform .15s}
+details.dirbox[open]>summary::before{transform:rotate(90deg)}
+.dirintro{padding:0 18px 10px;color:var(--muted);font-size:.92rem;margin:0}
+.badge{display:inline-block;font-size:.78rem;font-weight:600;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.badge.active{background:var(--okbg);color:var(--ok)}.badge.stale{background:var(--warnbg);color:var(--warn)}.badge.none{background:var(--nobg);color:var(--no)}
+.note{font-size:.78rem;color:var(--muted);margin-top:3px;max-width:520px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.note:hover{display:block;-webkit-line-clamp:unset}
+.muted{color:var(--muted)} .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap} .nowrap{white-space:nowrap}
+td.links{white-space:nowrap}
+footer{color:var(--muted);font-size:.82rem;text-align:center;padding:10px 20px 30px}
+@media (max-width:860px){.controls{grid-template-columns:1fr 1fr}.controls .field.search{grid-column:1/-1}.check{grid-column:1/-1}}
+@media (max-width:700px){
+ .wrap{padding:0 12px}
+ table.sermons thead{display:none}
+ table.sermons,table.sermons tbody,table.sermons tr,table.sermons td{display:block;width:100%}
+ table.sermons tr{padding:10px 12px;border-bottom:1px solid var(--line)}
+ table.sermons td{border:0;padding:2px 0}
+ table.sermons td.church{font-size:.85rem;color:var(--muted)}
+ table.sermons td.title{font-weight:600}
+ table.sermons td.pastor:not(:empty)::before{content:"Pastor: ";color:var(--muted);font-weight:400}
+ table.sermons td.scr:not(:empty)::before{content:"Scripture: ";color:var(--muted)}
+ table.sermons td.pastor:empty,table.sermons td.scr:empty{display:none}
+ table.dir th:nth-child(2),table.dir td:nth-child(2){display:none}
+ .note{display:none}
+}
+@media print{.controls,.pager,button{display:none}}
+
+
+.xlink{display:inline-block;margin-top:10px;color:#e6f6fa;font-size:.88rem;text-decoration:underline;text-underline-offset:3px}
+.policy{font-size:.82rem;opacity:.9;margin:8px 0 0}
+.status{font-size:.82rem;color:var(--muted);min-height:1.2em}
+a.btnlink{display:inline-block;text-align:center;text-decoration:none;border:1px solid var(--accent);color:var(--accent);background:#fff;border-radius:8px;padding:9px 14px;white-space:nowrap}
+.loading{opacity:.55}
+.songs{display:block;font-size:.8rem;color:var(--muted);margin-top:.15rem}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <p class="eyebrow">Sermon Archive · Grow Network</p>
+    <h1>Grow Network Sermons (ARC)</h1>
+    <div class="stats">
+      <span><b>2,852</b> sermons &amp; worship services</span>
+      <span><b>3,292</b> archived entries in total</span>
+      <span><b>11</b> churches with sermons online of 13 in the network</span>
+      <span>Last updated <b>Dec 16, 2026</b></span>
+    </div>
+    <p class="policy">Listings and links only: titles, dates, preachers and scripture as each church publishes them.</p>
+    <p class="pglink"><a href="passages.html" style="display:inline-block;padding:8px 0;color:#fff7ef;font-weight:600">Browse by Bible passage &rarr;</a></p><p style="margin:0 0 12px"><a href="preachers.html" style="display:inline-block;padding:8px 0;margin-right:18px;color:#fff7ef;font-weight:600">Preachers &rarr;</a><a href="churches.html" style="display:inline-block;padding:8px 0;margin-right:18px;color:#fff7ef;font-weight:600">Churches &rarr;</a><a href="series.html" style="display:inline-block;padding:8px 0;margin-right:18px;color:#fff7ef;font-weight:600">Series &rarr;</a><a href="calendar.html" style="display:inline-block;padding:8px 0;margin-right:18px;color:#fff7ef;font-weight:600">Calendar &rarr;</a></p>
+
+    
+  </div>
+</header>
+<main class="wrap">
+  <section id="archive" aria-labelledby="archive-h">
+    <h2 id="archive-h" style="position:absolute;left:-9999px">Sermon archive</h2>
+    <div class="card controls" role="search">
+      <div class="field search"><label for="q">Search</label>
+        <input type="search" id="q" placeholder="Sermon title, pastor, scripture, church…" autocomplete="off" enterkeyhint="search"></div>
+      <div class="field"><label for="church">Church</label>
+        <select id="church"><option value="">All churches</option><option value="0">Hope City Church</option><option value="2">Chinese Community Church</option><option value="3">Christ&#x27;s Community Church</option><option value="4">Church of the Cross</option><option value="5">Church of the Chimes</option><option value="6">Faith Fighters</option><option value="7">Tulare Community Church</option><option value="8">Calvary Reformed Church</option><option value="9">Canyon Lake Community Church</option><option value="10">Christ&#x27;s Family Church</option><option value="11">Pipeline Church</option></select></div>
+      <div class="field"><label for="year">Year</label>
+        <select id="year"><option value="">All years</option><option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option><option value="2022">2022</option><option value="2021">2021</option><option value="2020">2020</option><option value="2019">2019</option><option value="2018">2018</option><option value="2017">2017</option></select></div>
+      <label class="check" for="others"><input type="checkbox" id="others"> Include upcoming &amp; other uploads</label>
+      <a class="btnlink" href="data/grow-sermons.csv" download>Download CSV</a>
+    </div>
+    <div class="bar"><span id="count" aria-live="polite"></span>
+      <span>Dates marked <span class="approx" title="Approximate date">≈</span> are approximate (tap for details).</span></div>
+    <div class="status" id="status" aria-live="polite"></div>
+    <div class="card tablewrap">
+      <table class="sermons" id="sermons">
+        <thead><tr><th scope="col">Date</th><th scope="col">Church</th><th scope="col">Sermon</th><th scope="col">Pastor</th><th scope="col">Scripture</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div class="empty" id="empty" hidden>No sermons match these filters.</div>
+    </div>
+    <nav class="pager" aria-label="Pagination">
+      <button type="button" id="prev" class="secondary">← Previous</button>
+      <span class="pinfo" id="pinfo" aria-live="polite"></span>
+      <button type="button" id="next" class="secondary">Next →</button>
+    </nav>
+  </section>
+  <section class="dir" aria-labelledby="dir-h">
+    <details class="card dirbox">
+      <summary id="dir-h">Grow Network Church Directory (13 Churches)</summary>
+      <p class="dirintro">Every Grow Network church in the ARC directory (arc21.org). Archived count shows regular sermons / all archived entries. Churches without a verified public sermon feed are listed for completeness.</p>
+      <div class="tablewrap">
+      <table class="dir">
+        <thead><tr><th scope="col">Church</th><th scope="col">Location</th><th scope="col">Status</th><th scope="col" class="num">Archived (regular / all)</th><th scope="col">Date range</th><th scope="col">Links</th></tr></thead>
+        <tbody><tr><td><b>Hope City Church</b><div class="note"></div></td><td class="nowrap">Tulare, CA</td><td><span class="badge active">Active</span></td><td class="num">91 / 104</td><td class="nowrap">Jan 13, 2025 – Dec 12, 2026</td><td class="links"><a href="https://hcctulare.org/" target="_blank" rel="noopener">Website</a> · <a href="https://hcctulare.org/messages" target="_blank" rel="noopener">Sermons page</a> · <a href="https://www.youtube.com/@hcctulare" target="_blank" rel="noopener">YouTube</a></td></tr><tr><td><b>Grace Gospel Christian Church</b><div class="note">The church website listed by arc21.org (gracegospel-rca.org) gave an empty reply over http and https on 2026-12-16. No YouTube channel could be tied to this church. Not collected.</div></td><td class="nowrap">San Mateo, CA</td><td><span class="badge none">No verified feed</span></td><td class="num">0 / 0</td><td class="nowrap">—</td><td class="links"><a href="http://www.gracegospel-rca.org/" target="_blank" rel="noopener">Website</a></td></tr><tr><td><b>Chinese Community Church</b><div class="note"></div></td><td class="nowrap">Sacramento, CA</td><td><span class="badge active">Active</span></td><td class="num">353 / 385</td><td class="nowrap">Jul 19, 2020 – Dec 13, 2026</td><td class="links"><a href="https://www.cccsac.net/" target="_blank" rel="noopener">Website</a> · <a href="https://www.youtube.com/@cccsacramento" target="_blank" rel="noopener">YouTube</a></td></tr><tr><td><b>Christ&#x27;s Community Church</b><div class="note"></div></td><td class="nowrap">Glendale, AZ</td><td><span class="badge active">Active</span></td><td class="num">178 / 179</td><td class="nowrap">Jul 10, 2023 – Dec 13, 2026</td><td class="links"><a href="https://cccaz.org/" target="_blank" rel="noopener">Website</a> · <a href="https://www.youtube.com/channel/UC_XjNHSj-Rpav0zx3HTNfrA" target="_blank" rel="noopener">YouTube</a></td></tr><tr><td><b>Church of the Cross</b><div class="note">Only the 2-video channel embedded on the church sermons page is verified; the archive for this church is therefore small.</div></td><td class="nowrap">Modesto, CA</td><td><span class="badge active">Active</span></td><td class="num">2 / 2</td><td class="nowrap">Oct 10, 2025 – Nov 17, 2025</td><td class="links"><a href="https://cotconline.com/" target="_blank" rel="noopener">Website</a> · <a href="https://cotconline.com/sermons" target="_blank" rel="noopener">Sermons page</a> · <a href="https://www.youtube.com/@churchofthecrossmodesto" target="_blank" rel="noopener">YouTube</a></td></tr><tr><td><b>Church of the Chimes</b><div class="note"></div></td><td class="nowrap">San Jose, CA</td><td><span class="badge active">Active</span></td><td class="num">187 / 247</td><td class="nowrap">Dec 6, 2020 – Dec 8, 2026</td><td class="links"><a href="https://www.cotconline.org/" target="_blank" rel="noopener">Website</a> · <a href="https://www.chimes.church/messages" target="_blank" rel="noopener">Sermons page</a> · <a href="https://www.youtube.com/@ChimesChurch" target="_blank" rel="noopener">YouTube</a></td></tr><tr><td><b>Faith Fighters</b><div class="note"></div></td><td class="nowrap">Tulare, CA</td><td><span class="badge active">Active</span></td><td class="num">47 / 74</td><td class="nowrap">Jan 4, 2026 – Nov 29, 2026</td><td class="links"><a href="https://faithfighters316.com/" target="_blank" rel="noopener">Website</a> · <a href="https://www.youtube.com/@FaithFightersChurch316" target="_blank" rel="noopener">YouTube</a></td></tr><tr><td><b>Tulare Community Church</b><div class="note"></div></td><td class="nowrap">Tulare, CA</td><td><span class="badge active">Active</span></td><td class="num">372 / 396</td><td class="nowrap">Mar 15, 2020 – Dec 13, 2026</td><td class="links"><a href="https://tccalive.org/" target="_blank" rel="noopener">Website</a> · <a href="https://www.youtube.com/@tccstream4635" target="_blank" rel="noopener">YouTube</a></td></tr><tr><td><b>Calvary Reformed Church</b><div class="note"></div></td><td class="nowrap">Ripon, CA</td><td><span class="badge active">Active</span></td><td class="num">616 / 653</td><td class="nowrap">Jun 11, 2017 – Dec 13, 2026</td><td class="links"><a href="https://calvaryripon.org/" target="_blank" rel="noopener">Website</a> · <a href="https://calvaryripon.org/messages" target="_blank" rel="noopener">Sermons page</a> · <a href="https://www.youtube.com/@calvarychurchriponca" target="_blank" rel="noopener">YouTube</a></td></tr><tr><td><b>Canyon Lake Community Church</b><div class="note">No YouTube sermon channel found; sermons come from the church&#x27;s own Clover media archive.</div></td><td class="nowrap">Canyon Lake, CA</td><td><span class="badge active">Active</span></td><td class="num">359 / 360</td><td class="nowrap">Mar 15, 2020 – Dec 13, 2026</td><td class="links"><a href="https://canyonlakechurch.org/" target="_blank" rel="noopener">Website</a> · <a href="https://www.canyonlakechurch.org/clcc-online" target="_blank" rel="noopener">Sermons page</a></td></tr><tr><td><b>Christ&#x27;s Family Church</b><div class="note"></div></td><td class="nowrap">Davenport, IA</td><td><span class="badge active">Active</span></td><td class="num">230 / 236</td><td class="nowrap">Aug 14, 2020 – Dec 13, 2026</td><td class="links"><a href="https://christsfamilychurch.org/" target="_blank" rel="noopener">Website</a> · <a href="https://christsfamily.church/watch" target="_blank" rel="noopener">Sermons page</a> · <a href="https://www.youtube.com/@christsfamilychurch7533" target="_blank" rel="noopener">YouTube</a></td></tr><tr><td><b>Pipeline Church</b><div class="note"></div></td><td class="nowrap">Visalia, CA</td><td><span class="badge active">Active</span></td><td class="num">417 / 656</td><td class="nowrap">Jul 3, 2022 – Dec 14, 2026</td><td class="links"><a href="https://pipeline.church/" target="_blank" rel="noopener">Website</a> · <a href="https://pipeline.church/sermons" target="_blank" rel="noopener">Sermons page</a> · <a href="https://www.youtube.com/@pipeline.church" target="_blank" rel="noopener">YouTube</a></td></tr><tr><td><b>Koinonia Fellowship</b><div class="note">arc21.org lists only a Facebook page (never collected). The church Linktree (linktr.ee/kwcfresno, Koinonia Worship Center) lists only Facebook, Instagram and Threads. No public sermon source found.</div></td><td class="nowrap">Fresno, CA</td><td><span class="badge none">No verified feed</span></td><td class="num">0 / 0</td><td class="nowrap">—</td><td class="links"></td></tr></tbody>
+      </table>
+      </div>
+    </details>
+  </section>
+</main>
+<footer>Compiled from each church's public YouTube channel (YouTube Data API listings; no transcripts), with sermon details and song titles from public church bulletins only where the service matches clearly. Pastor and scripture are shown only when the source lists them. Page built Dec 16, 2026 5:38 PM ET. <a class="corr" href="correction.html" rel="nofollow">Send a correction</a></footer>
+<script type="application/json" id="meta">{"churches":["Hope City Church","Grace Gospel Christian Church","Chinese Community Church","Christ's Community Church","Church of the Cross","Church of the Chimes","Faith Fighters","Tulare Community Church","Calvary Reformed Church","Canyon Lake Community Church","Christ's Family Church","Pipeline Church","Koinonia Fellowship"],"years":["2026","2025","2024","2023","2022","2021","2020","2019","2018","2017"],"counts":{"0":{"2026":[47,47],"2025":[44,57]},"2":{"2026":[62,87],"2025":[53,53],"2024":[54,54],"2023":[52,55],"2022":[52,55],"2021":[53,54],"2020":[27,27]},"3":{"2026":[50,50],"2025":[51,51],"2024":[51,51],"2023":[26,27]},"4":{"2025":[2,2]},"5":{"2026":[44,85],"2025":[48,51],"2024":[50,64],"2023":[37,37],"2022":[3,4],"2021":[4,5],"2020":[1,1]},"6":{"2026":[47,73],"2025":[0,1]},"7":{"2026":[49,59],"2025":[55,56],"2024":[59,65],"2023":[56,59],"2022":[52,53],"2021":[53,56],"2020":[48,48]},"8":{"2026":[52,60],"2025":[55,62],"2024":[54,63],"2023":[56,62],"2022":[54,55],"2021":[137,140],"2020":[73,74],"2019":[53,53],"2018":[50,51],"2017":[32,33]},"10":{"2026":[73,74],"2025":[56,56],"2024":[49,50],"2023":[43,47],"2022":[8,8],"2020":[1,1]},"11":{"2026":[98,167],"2025":[101,167],"2024":[101,138],"2023":[93,155],"2022":[24,29]},"9":{"2026":[50,50],"2020":[48,48],"2025":[51,52],"2022":[52,52],"2024":[52,52],"2021":[53,53],"2023":[53,53]}},"yearSizes":{"2026":752,"2025":608,"2024":537,"2023":495,"2022":256,"2021":308,"2020":199,"2019":53,"2018":51,"2017":33},"version":"202612161738","sp":1}</script>
+<script>function SGK(t){t=String(t||'');try{t=t.normalize('NFKD').replace(/[\u0300-\u036f]/g,'');}catch(e){}var m=t.toLowerCase().replace(/[\u2018\u2019'\x60]/g,'').match(/[a-z0-9]+/g);return m?m.join('-').slice(0,80).replace(/-+$/,''):'';}
+function SGL(sp,a){a.forEach(function(t,i){if(i)sp.appendChild(document.createTextNode(' \u00b7 '));var k=SGK(t);if(k){var x=document.createElement('a');x.href='songs/'+k+'.html';x.textContent=t;sp.appendChild(x);}else sp.appendChild(document.createTextNode(t));});}
+(function(){
+"use strict";
+var M = JSON.parse(document.getElementById('meta').textContent);
+var SPG = M.sp ? 1 : 0;
+function sgOf(r){ if (!SPG) return ''; if (r[12]) return r[12]; if (!r[7]) return ''; var m = /[?&]v=([\w-]{11})/.exec(r[6] || ''); return m ? m[1] : ''; }
+var CH = M.churches, PER = 50, MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+var $ = function(id){ return document.getElementById(id); };
+var q = $('q'), fc = $('church'), fy = $('year'), fo = $('others'), body = $('rows'), count = $('count'), status = $('status'),
+    prev = $('prev'), next = $('next'), pinfo = $('pinfo'), empty = $('empty'), tbl = $('sermons');
+var page = 1, token = 0, chunks = {}, pf = null, pfLoading = null, lastSearch = null;
+function num(n){ return n.toLocaleString('en-US'); }
+function fmtDate(n){ var t = String(n); return MON[+t.slice(4,6)-1] + ' ' + (+t.slice(6,8)) + ', ' + t.slice(0,4); }
+function el(tag, cls, text){ var x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; }
+function chunk(y){
+  if (!chunks[y]) chunks[y] = fetch('data/y' + y + '.json?v=' + M.version).then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .catch(function(e){ delete chunks[y]; throw e; });
+  return chunks[y];
+}
+function yearCount(y, c, inc){
+  var k = inc ? 1 : 0, n = 0;
+  if (c >= 0) { var cc = M.counts[String(c)]; return cc && cc[y] ? cc[y][k] : 0; }
+  for (var ci in M.counts) { var v = M.counts[ci][y]; if (v) n += v[k]; }
+  return n;
+}
+// row: [date, church, title, alt, pastor, scripture, url, regular, approx, approxNote, tag]
+// row: [date, church, title, alt, pastor, scripture, url, regular, approx, approxNote, tag, songs?]
+function rowFromMeta(m){ return [+m.d, +m.c, m.title || '', m.alt || '', m.p || '', m.s || '', m.u || '', 1, m.ap ? 1 : 0, m.ap || '', m.tag || '', m.so || '']; }
+function render(rows, total, pages, start){
+  body.textContent = '';
+  var frag = document.createDocumentFragment();
+  rows.forEach(function(r){
+    var tr = document.createElement('tr'), td = el('td', 'date');
+    if (r[8]) { var a = el('span', 'approx', '\u2248'); a.title = r[9]; a.setAttribute('aria-label', r[9]); a.tabIndex = 0; a.setAttribute('role', 'button');
+      a.addEventListener('click', function(){ var n = td.querySelector('.alt'); if (n) td.removeChild(n); else td.appendChild(el('span', 'alt', r[9])); });
+      td.appendChild(a); }
+    td.insertBefore(document.createTextNode(fmtDate(r[0])), td.firstChild && td.firstChild.nextSibling);
+    tr.appendChild(td);
+    tr.appendChild(el('td', 'church', CH[r[1]]));
+    var tt = el('td', 'title');
+    var sg = sgOf(r); if (sg) { var link = el('a', null, r[2]); link.href = 's/' + sg + '.html'; tt.appendChild(link); } else if (r[6]) { var link = el('a', null, r[2]); link.href = r[6]; link.target = '_blank'; link.rel = 'noopener noreferrer'; tt.appendChild(link); }
+    else tt.appendChild(document.createTextNode(r[2]));
+    if (r[10]) tt.appendChild(el('span', 'tag' + (r[10].indexOf('Upcoming') === 0 ? ' up' : ''), r[10]));
+    if (r[3]) tt.appendChild(el('span', 'alt', r[3]));
+    if (r[11]) { var sgx = el('span', 'songs', 'Songs: '); SGL(sgx, r[11].split(' \u00b7 ')); tt.appendChild(sgx); }
+    if (sg && r[6]) { var dl = el('a', 'det', /(?:youtube\.com|youtu\.be)\//.test(r[6]) ? 'YouTube' : 'Source'); dl.href = r[6]; dl.target = '_blank'; dl.rel = 'noopener noreferrer'; tt.appendChild(dl); }
+    tr.appendChild(tt);
+    tr.appendChild(el('td', 'pastor', r[4]));
+    tr.appendChild(el('td', 'scr', r[5]));
+    frag.appendChild(tr);
+  });
+  body.appendChild(frag);
+  var inc = fo.checked, end = start + rows.length;
+  count.textContent = total ? (num(total) + ' matching ' + (inc ? 'entries' : 'sermons') + ' \u00b7 showing ' + num(start + 1) + '\u2013' + num(end)) : 'No matching sermons';
+  pinfo.textContent = 'Page ' + num(page) + ' of ' + num(pages);
+  prev.disabled = page <= 1; next.disabled = page >= pages;
+  empty.hidden = total > 0; tbl.hidden = total === 0;
+  tbl.classList.remove('loading');
+}
+function fail(e){ status.textContent = 'Could not load sermons (' + (e && e.message || e) + '). Check your connection and try again.'; tbl.classList.remove('loading'); }
+function browse(my){
+  var c = fc.value === '' ? -1 : +fc.value, y = fy.value, inc = fo.checked;
+  var years = y ? [y] : M.years, total = 0, ns = [];
+  years.forEach(function(yy){ var n = yearCount(yy, c, inc); ns.push(n); total += n; });
+  var pages = Math.max(1, Math.ceil(total / PER)); if (page > pages) page = pages;
+  var start = (page - 1) * PER, end = Math.min(start + PER, total), need = [], acc = 0;
+  years.forEach(function(yy, i){ var a0 = acc, a1 = acc + ns[i]; acc = a1; if (ns[i] && a1 > start && a0 < end) need.push({y: yy, from: Math.max(0, start - a0), to: Math.min(ns[i], end - a0)}); });
+  if (!need.length) { render([], total, pages, start); return; }
+  tbl.classList.add('loading');
+  Promise.all(need.map(function(n){ return chunk(n.y); })).then(function(lists){
+    if (my !== token) return;
+    var out = [];
+    lists.forEach(function(rows, i){
+      var f = rows.filter(function(r){ return (inc || r[7]) && (c < 0 || r[1] === c); });
+      out = out.concat(f.slice(need[i].from, need[i].to));
+    });
+    status.textContent = '';
+    render(out, total, pages, start);
+  }, fail);
+}
+function loadPf(){
+  if (pf) return Promise.resolve(pf);
+  if (!pfLoading) pfLoading = import(new URL('pagefind/pagefind.js', document.baseURI).href).then(function(m){ pf = m; return m.options({excerptLength: 0}).then(function(){ return m; }); })
+    .catch(function(e){ pfLoading = null; throw e; });
+  return pfLoading;
+}
+function search(my){
+  var term = q.value.trim(), c = fc.value, y = fy.value, inc = fo.checked;
+  var filters = {}; if (c !== '') filters.church = c; if (y) filters.year = y; if (!inc) filters.kind = 'sermon';
+  var key = JSON.stringify([term, filters]);
+  tbl.classList.add('loading'); status.textContent = pf ? '' : 'Loading search\u2026';
+  var go = (lastSearch && lastSearch.key === key) ? Promise.resolve(lastSearch.res) :
+    loadPf().then(function(m){ return m.search(term, {filters: filters, sort: {date: 'desc'}}); }).then(function(res){ lastSearch = {key: key, res: res}; return res; });
+  go.then(function(res){
+    if (my !== token || !res) return;
+    var total = res.results.length, pages = Math.max(1, Math.ceil(total / PER)); if (page > pages) page = pages;
+    var start = (page - 1) * PER, slice = res.results.slice(start, start + PER);
+    return Promise.all(slice.map(function(r){ return r.data(); })).then(function(ds){
+      if (my !== token) return;
+      status.textContent = '';
+      render(ds.map(function(d){ var r = rowFromMeta(d.meta || {}); if (d.meta && d.meta.tag) r[7] = 0; return r; }), total, pages, start);
+    });
+  }).catch(fail);
+}
+function apply(){ var my = ++token; if (q.value.trim()) search(my); else browse(my); }
+var deb = null;
+function reset(){ page = 1; apply(); }
+q.addEventListener('input', function(){ clearTimeout(deb); deb = setTimeout(reset, 250); });
+q.addEventListener('focus', function(){ loadPf().catch(function(){}); }, {once: true});
+fc.addEventListener('change', reset); fy.addEventListener('change', reset);
+fo.addEventListener('change', function(){
+  for (var o = 0; o < fc.options.length; o++) { var op = fc.options[o]; if (op.value === '') continue;
+    var cc = M.counts[op.value] || {}, n = 0; for (var yy in cc) n += cc[yy][fo.checked ? 1 : 0];
+    op.textContent = CH[+op.value] + ' (' + num(n) + ')'; }
+  reset(); });
+prev.addEventListener('click', function(){ if (page > 1) { page--; apply(); top(); } });
+next.addEventListener('click', function(){ page++; apply(); top(); });
+function top(){ var t = $('archive'); if (t && t.scrollIntoView) t.scrollIntoView({behavior: 'smooth', block: 'start'}); }
+fo.dispatchEvent(new Event('change'));
+})();
+</script>
+<script src="scripture-links.js?v=3cb7cfd6" defer></script>
+<!--plinks--><script src="preacher-links.js" defer></script>
+</body>
+</html>
