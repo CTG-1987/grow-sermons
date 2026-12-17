@@ -88,7 +88,7 @@ details.tx>summary{cursor:pointer;color:var(--link);font-weight:600;display:inli
 <h1>Pipeline Church</h1>
 <div class="stats"><b>417</b> sermons &middot; Jul 3, 2022 – Dec 14, 2026 &middot; <b>12</b> preachers &middot; 239 other uploads</div>
 <a class="back" href="../">← Back to the sermon archive</a>
-<nav class="nav" aria-label="Archive pages"><a href="../passages.html">Bible passages</a><a href="../preachers.html">Preachers</a><a href="../churches.html" class="cur" aria-current="page">Churches</a><a href="../series.html">Series</a><a href="../calendar.html">Calendar</a></nav>
+<nav class="nav" aria-label="Archive pages"><a href="../passages.html">Bible passages</a><a href="../preachers.html">Preachers</a><a href="../churches.html" class="cur" aria-current="page">Churches</a><a href="../series.html">Series</a><a href="../songs.html">Songs</a><a href="../calendar.html">Calendar</a></nav>
 </div></header>
 <main class="wrap">
 <p class="links"><a href="https://pipeline.church/" target="_blank" rel="noopener">Website</a> <a href="https://pipeline.church/sermons" target="_blank" rel="noopener">Sermons page</a> <a href="https://www.youtube.com/@pipeline.church" target="_blank" rel="noopener">YouTube</a></p><p class="kv">Visalia, CA</p><div class="psq" id="psq" hidden></div>
@@ -128,7 +128,7 @@ function draw(){
   if(list.length>n){var m=el('button','more','Show more ('+(list.length-n)+' left)');m.type='button';m.addEventListener('click',function(){shown+=60;draw();});box.appendChild(m);}
 }
 incl.addEventListener('change',function(){shown=40;draw();});draw();
-var SG={};
+var SG={"24mql7sblNg":["Our God Reigns","Hosanna","Center","Holy Forever"],"R-dyv_naFRk":["One (Live At Church)","God Is Able","Jesus Be The Name","Bless God"],"pL9mtudIA9M":["Praise","Can't Help But Praise (Live)","God Is Able","King of My Heart","Center","Mighty Name Of Jesus","What A Beautiful Name","This I Believe","God I'm Just Grateful"],"Kf3LYeU9t2Q":["One (Live At Church)","God Is Able","Jesus Be The Name","Bless God"],"GTOco1vCU08":["Move of God","God Is Able","I've Witnessed It","Gratitude"],"sdRuVMsCFIY":["Battle Belongs","God I'm Just Grateful","Where Would I Be","Cornerstone"],"1urEKkF5m08":["One (Live At Church)","Made For More","Jesus Be The Name","Firm Foundation"],"LNRIwW9cwjI":["Praise","Bless God","Gratitude","Great Are You Lord","The King Is In The Room"],"lfi7EEaF-bM":["One (Live At Church)","God I'm Just Grateful","Holy Forever","Wellspring"]};
 window.PSV=function(){var inc=document.getElementById('incl'),o=ROWS.filter(function(r){return r[6]||(inc&&inc.checked);});return{label:'sermons at this church',items:PSROWS(o,{church:false,base:'../',tx:null})};};
 if(typeof draw==='function'){var _d=draw;draw=function(){_d.apply(this,arguments);window.PSR&&window.PSR();};}
 

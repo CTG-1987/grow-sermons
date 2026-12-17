@@ -88,7 +88,7 @@ details.tx>summary{cursor:pointer;color:var(--link);font-weight:600;display:inli
 <h1>Browse sermons by preacher</h1>
 <div class="stats"><b>108</b> preachers &middot; <b>1,771</b> sermons with a listed preacher (of 3,292 entries). Blank and non-name values are skipped.</div>
 <a class="back" href="./">← Back to the sermon archive</a>
-<nav class="nav" aria-label="Archive pages"><a href="passages.html">Bible passages</a><a href="preachers.html" class="cur" aria-current="page">Preachers</a><a href="churches.html">Churches</a><a href="series.html">Series</a><a href="calendar.html">Calendar</a></nav>
+<nav class="nav" aria-label="Archive pages"><a href="passages.html">Bible passages</a><a href="preachers.html" class="cur" aria-current="page">Preachers</a><a href="churches.html">Churches</a><a href="series.html">Series</a><a href="songs.html">Songs</a><a href="calendar.html">Calendar</a></nav>
 </div></header>
 <main class="wrap">
 <div class="card ctl" role="group" aria-label="Filters">
@@ -174,7 +174,7 @@ incl.addEventListener('change',redraw);chs.addEventListener('change',redraw);pq.
 if(sortsel)sortsel.addEventListener('change',function(){saveSort();redraw();});
 window.addEventListener('hashchange',function(){shown=40;draw();window.scrollTo(0,0);});
 draw();
-var SG={};
+var SG={"24mql7sblNg":["Our God Reigns","Hosanna","Center","Holy Forever"],"R-dyv_naFRk":["One (Live At Church)","God Is Able","Jesus Be The Name","Bless God"],"pL9mtudIA9M":["Praise","Can't Help But Praise (Live)","God Is Able","King of My Heart","Center","Mighty Name Of Jesus","What A Beautiful Name","This I Believe","God I'm Just Grateful"],"Kf3LYeU9t2Q":["One (Live At Church)","God Is Able","Jesus Be The Name","Bless God"],"GTOco1vCU08":["Move of God","God Is Able","I've Witnessed It","Gratitude"],"sdRuVMsCFIY":["Battle Belongs","God I'm Just Grateful","Where Would I Be","Cornerstone"],"1urEKkF5m08":["One (Live At Church)","Made For More","Jesus Be The Name","Firm Foundation"],"LNRIwW9cwjI":["Praise","Bless God","Gratitude","Great Are You Lord","The King Is In The Room"],"lfi7EEaF-bM":["One (Live At Church)","God I'm Just Grateful","Holy Forever","Wellspring"]};
 window.PSV=function(){var s=slugAt(),pi=-1,o=[];if(s)for(var i=0;i<P.length;i++)if(P[i][1]===s){pi=i;break;}
 ROWS.forEach(function(r){if(ok(r)&&(pi<0||r[9]===pi))o.push(r);});
 return{label:pi>=0?'sermons by '+P[pi][0]:'sermons by all preachers',items:PSROWS(o,{base:'',tx:null})};};
