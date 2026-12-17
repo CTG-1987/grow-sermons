@@ -92,7 +92,7 @@ details.tx>summary{cursor:pointer;color:var(--link);font-weight:600;display:inli
 </div></header>
 <main class="wrap">
 <p class="links"><a href="https://cotconline.com/" target="_blank" rel="noopener">Website</a> <a href="https://cotconline.com/sermons" target="_blank" rel="noopener">Sermons page</a> <a href="https://www.youtube.com/@churchofthecrossmodesto" target="_blank" rel="noopener">YouTube</a></p><p class="kv">Modesto, CA</p><p class="kv">Only the 2-video channel embedded on the church sermons page is verified; the archive for this church is therefore small.</p><div class="psq" id="psq" hidden></div>
-<h2>Preachers</h2><div class="plist"><a class="pitem" href="../preachers.html#jon-reyes"><span>Jon Reyes</span><span class="n">1</span></a></div><h2>Recent sermons</h2><div class="rc"><div class="rtop"><span class="rd">Nov 17, 2025</span></div><div class="rt"><a href="../s/XXM8B7kGUl4.html">Exodus 32</a><a class="det" href="https://www.youtube.com/watch?v=XXM8B7kGUl4" target="_blank" rel="noopener">YouTube</a></div><div class="rm">Scripture: <span class="scr">Exodus 32</span></div></div><div class="rc"><div class="rtop"><span class="rd">Oct 10, 2025</span></div><div class="rt"><a href="../s/7bJ7pzn8HXI.html">God Dwells With Us</a><a class="det" href="https://www.youtube.com/watch?v=7bJ7pzn8HXI" target="_blank" rel="noopener">YouTube</a></div><div class="rm">Pastor: <a class="plink" href="../preachers.html#jon-reyes">Pastor Jon Reyes</a></div></div>
+<h2>Preachers</h2><div class="card ctl sortctl" role="group" aria-label="Sort order"><label for="sortsel-prelist" style="gap:8px">Sort preachers <select id="sortsel-prelist"><option value="count">Most sermons</option><option value="az">A to Z</option></select></label></div><div class="plist" id="prelist"><a class="pitem" href="../preachers.html#jon-reyes" data-name="Jon Reyes" data-ord="0"><span>Jon Reyes</span><span class="n">1</span></a></div><h2>Recent sermons</h2><div class="rc"><div class="rtop"><span class="rd">Nov 17, 2025</span></div><div class="rt"><a href="../s/XXM8B7kGUl4.html">Exodus 32</a><a class="det" href="https://www.youtube.com/watch?v=XXM8B7kGUl4" target="_blank" rel="noopener">YouTube</a></div><div class="rm">Scripture: <span class="scr">Exodus 32</span></div></div><div class="rc"><div class="rtop"><span class="rd">Oct 10, 2025</span></div><div class="rt"><a href="../s/7bJ7pzn8HXI.html">God Dwells With Us</a><a class="det" href="https://www.youtube.com/watch?v=7bJ7pzn8HXI" target="_blank" rel="noopener">YouTube</a></div><div class="rm">Pastor: <a class="plink" href="../preachers.html#jon-reyes">Pastor Jon Reyes</a></div></div>
 </main>
 <footer>Sermons come from the church’s public website, YouTube channel or podcast feed; pastor and scripture are shown only when the source lists them. <a class="corr" href="../correction.html?church=Church%20of%20the%20Cross" rel="nofollow">Send a correction</a> · <a class="sugg" href="../suggest.html" rel="nofollow">Suggest a feature</a> · <a class="howto" href="https://ctg-1987.github.io/how-to.html">How to use this site</a></footer>
 <script>var CH={"4":"Church of the Cross"},ROWS=[[20251117,4,"Exodus 32","https://www.youtube.com/watch?v=XXM8B7kGUl4","","Exodus 32",1,0,"XXM8B7kGUl4"],[20251010,4,"God Dwells With Us","https://www.youtube.com/watch?v=7bJ7pzn8HXI","Pastor Jon Reyes","",1,0,"7bJ7pzn8HXI"]],SM={},CF={},TXO=txo([]);
@@ -123,6 +123,25 @@ function txo(a){var o={};(a||[]).forEach(function(v){o[v]=1;});return o;}
 var SG={};
 window.PSV=function(){var inc=document.getElementById('incl'),o=ROWS.filter(function(r){return r[6]||(inc&&inc.checked);});return{label:'sermons at this church',items:PSROWS(o,{church:false,base:'../',tx:null})};};
 if(typeof draw==='function'){var _d=draw;draw=function(){_d.apply(this,arguments);window.PSR&&window.PSR();};}
+
+(function(){
+var sel=document.getElementById('sortsel-prelist'),box=document.getElementById('prelist');
+if(!sel||!box)return;
+var PK=true;
+var T={pastor:1,pastors:1,paster:1,pr:1,rev:1,reverend:1,dr:1,chaplain:1,chaplin:1,elder:1,past:1,revd:1};
+function key(e){var s=(e.getAttribute('data-name')||'').replace(/\s+/g,' ').trim();if(PK){var p=s.split(' ');while(p.length>1&&T[p[0].toLowerCase().replace(/^[.,;:]+|[.,;:]+$/g,'')])p.shift();s=p.join(' ');}return s.toLowerCase();}
+function ord(e){return +(e.getAttribute('data-ord')||0);}
+function want(){try{return new URLSearchParams(location.search).get('sort')==='az';}catch(e){return false;}}
+function apply(save){
+  var az=sel.value==='az',items=[].slice.call(box.children).filter(function(e){return e.hasAttribute('data-name');});
+  items.sort(function(a,b){if(az){var x=key(a),y=key(b);if(x<y)return -1;if(x>y)return 1;}return ord(a)-ord(b);});
+  items.forEach(function(e){box.appendChild(e);});
+  if(save){try{var u=new URL(location.href);if(az)u.searchParams.set('sort','az');else u.searchParams.delete('sort');history.replaceState(null,'',u.pathname+u.search+u.hash);}catch(e){}}
+}
+sel.value=want()?'az':'count';
+sel.addEventListener('change',function(){apply(true);});
+apply(false);
+})();
 </script>
 <script src="../scripture-links.js?v=3cb7cfd6" defer></script><script src="../confession-links.js?v=5d7cf356" data-conf="" defer></script>
 <script src="../page-search.js?v=40c18792" data-meta="1" defer></script>
