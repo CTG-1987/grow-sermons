@@ -128,7 +128,7 @@ function draw(){
   if(list.length>n){var m=el('button','more','Show more ('+(list.length-n)+' left)');m.type='button';m.addEventListener('click',function(){shown+=60;draw();});box.appendChild(m);}
 }
 incl.addEventListener('change',function(){shown=40;draw();});draw();
-var SG={};
+var SG={"68hrbhIUztY":["O Praise the Name (Anástasis)"],"pqXqPzC32lA":["Blessed Assurance","Shout to the Lord"],"0Pra08VFpxo":["Lord, I Need You"],"tLg45WAFtak":["Christ Our Hope in Life and Death","Great Are You Lord","Holy, Holy, Holy"],"9VA6Ob4-sxE":["Holy, Holy, Holy"]};
 window.PSV=function(){var inc=document.getElementById('incl'),o=ROWS.filter(function(r){return r[6]||(inc&&inc.checked);});return{label:'sermons at this church',items:PSROWS(o,{church:false,base:'../',tx:null})};};
 if(typeof draw==='function'){var _d=draw;draw=function(){_d.apply(this,arguments);window.PSR&&window.PSR();};}
 
