@@ -2,7 +2,7 @@
 
 Sermon **metadata** archive for the Grow Network of the Alliance of Reformed Churches (ARC): 13 churches (11 California, 1 Arizona, 1 Iowa).
 
-- Live site: https://ctg-1987.github.io/grow-sermons/
+- Live site: https://reformedsermonarchive.org/grow-sermons/
 - Repo: https://github.com/CTG-1987/grow-sermons (GitHub Pages, branch `main`, root)
 
 What is listed: title, date, preacher, scripture, link, short description, song titles and church, only as each church publishes them
